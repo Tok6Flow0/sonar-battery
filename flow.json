@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "flusso.strategy_flow.v2",
+  "inputs": [
+    { "id": "series", "kind": "market", "title": "BTC or ETH perpetuals, or supplied SPY bars" },
+    { "id": "history", "kind": "parameter", "title": "Saved bias, squeeze length and prior ignition" }
+  ],
+  "nodes": [
+    { "id": "clock", "kind": "trigger", "title": "Confirmed 3m close", "timezone": "UTC", "schedule": "FREQ=MINUTELY;INTERVAL=3" },
+    { "id": "ready", "kind": "condition", "title": "Complete data and 200 bars?" },
+    { "id": "missing", "kind": "end", "title": "Unavailable" },
+    { "id": "calculate", "kind": "compute", "title": "Tension, wick flow and relative volume", "detail": ["Bollinger width divided by Keltner width", "EMA of body and wick flow"] },
+    { "id": "phase", "kind": "condition", "title": "Volatility state", "out": ["squeeze", "fire", "idle"], "emphasis": "key" },
+    { "id": "charge", "kind": "record", "title": "Squeeze bias and charge" },
+    { "id": "ignition", "kind": "condition", "title": "New ignition?", "detail": ["Tension below 0.80 and increase above 0.02", "Relative volume above 1.20"] },
+    { "id": "warning", "kind": "record", "title": "Ignition warning" },
+    { "id": "direction", "kind": "condition", "title": "Close versus 20-bar mean", "out": ["above", "below", "equal"] },
+    { "id": "bull", "kind": "record", "title": "Bull Fire" },
+    { "id": "bear", "kind": "record", "title": "Bear Fire" },
+    { "id": "align", "kind": "compute", "title": "Confirmed or Split", "join": "any", "detail": ["Compare with the last squeeze bias", "Flag prior ignition separately"] },
+    { "id": "gate", "kind": "risk", "title": "Replay requested, aligned, prior ignition and flat?" },
+    { "id": "model", "kind": "record", "title": "Simulated next-open entry", "detail": ["100 quote units, stop beyond signal candle", "2R target, 20 bars maximum"] },
+    { "id": "log", "kind": "record", "title": "Signal history and replay status", "join": "any" }
+  ],
+  "outputs": [{ "id": "signals", "kind": "signal", "title": "Sonar Battery events" }],
+  "edges": [
+    { "from": "series", "to": "ready" },
+    { "from": "clock", "to": "ready" },
+    { "from": "ready.no", "to": "missing" },
+    { "from": "ready.yes", "to": "calculate" },
+    { "from": "history", "to": "calculate" },
+    { "from": "calculate", "to": "phase" },
+    { "from": "phase.squeeze", "to": "charge", "label": "Below 1" },
+    { "from": "phase.fire", "to": "direction", "label": "Cross above 1" },
+    { "from": "phase.idle", "to": "log", "label": "Idle" },
+    { "from": "charge", "to": "ignition" },
+    { "from": "ignition.yes", "to": "warning" },
+    { "from": "ignition.no", "to": "log" },
+    { "from": "warning", "to": "log" },
+    { "from": "direction.above", "to": "bull" },
+    { "from": "direction.below", "to": "bear" },
+    { "from": "direction.equal", "to": "log" },
+    { "from": "bull", "to": "align" },
+    { "from": "bear", "to": "align" },
+    { "from": "align", "to": "gate" },
+    { "from": "gate.yes", "to": "model" },
+    { "from": "gate.no", "to": "log" },
+    { "from": "model", "to": "log" },
+    { "from": "log", "to": "signals" }
+  ]
+}

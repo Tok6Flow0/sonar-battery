@@ -1,0 +1,14 @@
+{
+  "schema": "flusso.strategy/v1",
+  "name": "Sonar Battery",
+  "summary": "Track 3-minute volatility squeezes, volume ignition and bullish or bearish breakouts. Compare each breakout with the bias recorded during compression.",
+  "kind": "prompt",
+  "version": "1.0.0",
+  "markets": ["crypto-perpetuals", "equities"],
+  "venues": { "reads": ["binance"], "trades": [] },
+  "decision": "rules",
+  "strategyType": "directional",
+  "prompt": "STRATEGY.md",
+  "flow": "flow.json",
+  "license": "MIT"
+}
