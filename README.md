@@ -1,5 +1,9 @@
 # Sonar Battery
 
+**[Backtest data](backtests/README.md)** · [Download results ZIP](https://github.com/Tok6Flow0/sonar-battery/releases/download/v1.1.0/backtest-data.zip) · [Monthly P&L](backtests/monthly.csv) · [All scenarios](backtests/scenarios.csv)
+
+The default simulations contain **10,296 closed trades** across 3 separate samples. Flusso lists these as self-reported historical signals. These runs have no signed paper or live execution record.
+
 [Flusso Community](https://flusso.stream/community?repo=Tok6Flow0%2Fsonar-battery) · [Signal rules](STRATEGY.md) · [Pine v6](sonar.pine) · [Python replay](backtest.py) · [MIT license](LICENSE)
 
 Sonar Battery measures volatility compression on three-minute candles. It compares Bollinger width with Keltner width and tracks whether recent candle bodies and wicks favor buyers or sellers. The original [TradingView indicator](https://www.tradingview.com/script/jSoHDxka-Stealth-Umbrella-Sonar-Battery/) supplies the signals. This independent implementation adds testable entry and exit rules.

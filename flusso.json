@@ -1,14 +1,36 @@
 {
   "schema": "flusso.strategy/v1",
   "name": "Sonar Battery",
-  "summary": "Track 3-minute volatility squeezes, volume ignition and bullish or bearish breakouts. Compare each breakout with the bias recorded during compression.",
+  "summary": "Compare three-minute volatility breakouts with squeeze bias and volume ignition. Includes historical signal outcomes for BTC, ETH and SPY.",
   "kind": "prompt",
-  "version": "1.0.0",
-  "markets": ["crypto-perpetuals", "equities"],
-  "venues": { "reads": ["binance"], "trades": [] },
+  "version": "1.1.0",
+  "markets": [
+    "crypto-perpetuals",
+    "equities"
+  ],
+  "venues": {
+    "reads": [
+      "binance"
+    ],
+    "trades": []
+  },
   "decision": "rules",
   "strategyType": "directional",
   "prompt": "STRATEGY.md",
   "flow": "flow.json",
-  "license": "MIT"
+  "license": "MIT",
+  "evidence": [
+    {
+      "mode": "signal",
+      "trades": "backtests/binance-btcusdt.csv"
+    },
+    {
+      "mode": "signal",
+      "trades": "backtests/binance-ethusdt.csv"
+    },
+    {
+      "mode": "signal",
+      "trades": "backtests/spy.csv"
+    }
+  ]
 }
