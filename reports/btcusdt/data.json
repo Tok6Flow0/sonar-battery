@@ -1,0 +1,22 @@
+{
+  "market": "Binance USD-M BTCUSDT perpetual",
+  "source": "https://data.binance.vision/data/futures/um/monthly/klines/BTCUSDT/3m/ + https://fapi.binance.com/fapi/v1",
+  "end_exclusive_utc": "2026-12-28T00:00:00Z",
+  "bars.csv": {
+    "first_utc": "2019-09-08T17:57:00Z",
+    "last_utc": "2026-12-27T23:57:00Z",
+    "rows": 1280281,
+    "sha256": "6589ac645d81ffcf42e62b7de68d52e5fb4b3a0b4db1575a664603d2d50219be"
+  },
+  "funding.csv": {
+    "first_utc": "2019-12-23T16:00:00Z",
+    "last_utc": "2026-12-27T16:00:00Z",
+    "rows": 7684,
+    "sha256": "313432e41cf63e09c7ba5401918a5ccd7f59d35e43d1369bbbcb73f4b5e24dff"
+  },
+  "raw_mark_bars": 15370,
+  "raw_rates": 7997,
+  "rates_before_usable_marks": 313,
+  "reported_settlement_marks": 3461,
+  "mark_open_estimates": 4223
+}

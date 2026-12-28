@@ -1,0 +1,22 @@
+{
+  "market": "Binance USD-M ETHUSDT perpetual",
+  "source": "https://data.binance.vision/data/futures/um/monthly/klines/ETHUSDT/3m/ + https://fapi.binance.com/fapi/v1",
+  "end_exclusive_utc": "2026-12-28T00:00:00Z",
+  "bars.csv": {
+    "first_utc": "2019-11-27T07:45:00Z",
+    "last_utc": "2026-12-27T23:57:00Z",
+    "rows": 1242085,
+    "sha256": "ca064609eceb6203d7e9ff527588715c516c16079344c6f5b5b5f2982f7918b9"
+  },
+  "funding.csv": {
+    "first_utc": "2019-12-23T16:00:00Z",
+    "last_utc": "2026-12-27T16:00:00Z",
+    "rows": 7684,
+    "sha256": "b87d7415d92e08bd459ef5459a6326fb5defc75b269e0f18ce47178d99c2cf5a"
+  },
+  "raw_mark_bars": 15370,
+  "raw_rates": 7763,
+  "rates_before_usable_marks": 79,
+  "reported_settlement_marks": 3461,
+  "mark_open_estimates": 4223
+}

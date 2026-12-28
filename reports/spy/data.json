@@ -1,0 +1,15 @@
+{
+  "market": "SPY ETF, NYSE Arca regular sessions",
+  "source": "https://www.kaggle.com/datasets/kaizhu256/spy-1min-ohlcv-over-2yr-2024-03-11-to-2026-03-13/versions/3",
+  "source_member": "table_spy_intraday.csv",
+  "source_csv_sha256": "3c9fae4a6d377ba405ac06b56f3ed7b93d061dc2696dd1fa60d51c11dd692048",
+  "source_rows": 195480,
+  "sessions": 504,
+  "early_closes": 6,
+  "bars.csv": {
+    "first_utc": "2024-03-11T13:30:00Z",
+    "last_utc": "2026-03-13T19:57:00Z",
+    "rows": 65160,
+    "sha256": "38d8095461fe4640fbb1d4b79adb2f2410399741c2c29e27b0f300053e76f406"
+  }
+}

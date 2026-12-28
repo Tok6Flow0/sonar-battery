@@ -1,0 +1,399 @@
+{
+  "market": "Binance USD-M ETHUSDT perpetual",
+  "currency": "USDT",
+  "start_utc": "2020-01-01T00:00:00Z",
+  "last_open_utc": "2026-12-27T23:57:00Z",
+  "bars": 1225440,
+  "warm_up": 16645,
+  "capital": 10000.0,
+  "notional": 100.0,
+  "warnings": 6787,
+  "bull": 19036,
+  "bear": 18854,
+  "default": "Aligned + ignition",
+  "study": {
+    "All fires": {
+      "signals": 37890,
+      "15m": {
+        "n": 37887,
+        "mean_bps": -0.27527411,
+        "median_bps": -2.16700376,
+        "favorable_pct": 46.00522607
+      },
+      "60m": {
+        "n": 37887,
+        "mean_bps": -0.62481455,
+        "median_bps": -3.48815862,
+        "favorable_pct": 46.67828015
+      }
+    },
+    "Aligned": {
+      "signals": 34886,
+      "15m": {
+        "n": 34883,
+        "mean_bps": -0.47867922,
+        "median_bps": -2.31808004,
+        "favorable_pct": 45.68127741
+      },
+      "60m": {
+        "n": 34883,
+        "mean_bps": -0.79955347,
+        "median_bps": -3.61258768,
+        "favorable_pct": 46.56422899
+      }
+    },
+    "Prior ignition": {
+      "signals": 5654,
+      "15m": {
+        "n": 5654,
+        "mean_bps": -0.97184763,
+        "median_bps": -3.28595697,
+        "favorable_pct": 44.26954369
+      },
+      "60m": {
+        "n": 5654,
+        "mean_bps": -1.7028972,
+        "median_bps": -5.41878532,
+        "favorable_pct": 45.20693314
+      }
+    },
+    "Aligned + ignition": {
+      "signals": 5424,
+      "15m": {
+        "n": 5424,
+        "mean_bps": -1.36570538,
+        "median_bps": -3.38108094,
+        "favorable_pct": 44.04498525
+      },
+      "60m": {
+        "n": 5424,
+        "mean_bps": -2.05721645,
+        "median_bps": -5.51330138,
+        "favorable_pct": 45.22492625
+      }
+    }
+  },
+  "runs": {
+    "All fires": {
+      "filter": "All fires",
+      "model": {
+        "reward": 2,
+        "cap": 20,
+        "fee": 0.0005,
+        "slippage": 3,
+        "funding": true,
+        "target_first": false,
+        "cap_at_range": false
+      },
+      "metrics": {
+        "trades": 37440,
+        "capped_targets": 0,
+        "win_pct": 25.06944444,
+        "net": -3903.95628867,
+        "return_pct": -39.03956289,
+        "max_drawdown_pct": -39.03956289,
+        "profit_factor": 0.42927281,
+        "net_bps_per_trade": -10.42723368,
+        "fees_paid": 3744.01929215,
+        "funding_cashflow": 0.29828015,
+        "gross_after_slippage": -160.23527666,
+        "exit_counts": {
+          "stop": 21763,
+          "both_stop": 2873,
+          "target": 11156,
+          "time": 1577,
+          "gap_stop": 40,
+          "gap_target": 31
+        },
+        "skipped": {
+          "occupied": 447,
+          "no_volume": 3
+        }
+      }
+    },
+    "Aligned": {
+      "filter": "Aligned",
+      "model": {
+        "reward": 2,
+        "cap": 20,
+        "fee": 0.0005,
+        "slippage": 3,
+        "funding": true,
+        "target_first": false,
+        "cap_at_range": false
+      },
+      "metrics": {
+        "trades": 34564,
+        "capped_targets": 0,
+        "win_pct": 24.81483625,
+        "net": -3639.15971494,
+        "return_pct": -36.39159715,
+        "max_drawdown_pct": -36.39159715,
+        "profit_factor": 0.42439125,
+        "net_bps_per_trade": -10.52875742,
+        "fees_paid": 3456.40794885,
+        "funding_cashflow": 0.21485344,
+        "gross_after_slippage": -182.96661954,
+        "exit_counts": {
+          "stop": 20183,
+          "both_stop": 2691,
+          "target": 10225,
+          "time": 1398,
+          "gap_stop": 38,
+          "gap_target": 29
+        },
+        "skipped": {
+          "occupied": 319,
+          "no_volume": 3
+        }
+      }
+    },
+    "Prior ignition": {
+      "filter": "Prior ignition",
+      "model": {
+        "reward": 2,
+        "cap": 20,
+        "fee": 0.0005,
+        "slippage": 3,
+        "funding": true,
+        "target_first": false,
+        "cap_at_range": false
+      },
+      "metrics": {
+        "trades": 5654,
+        "capped_targets": 0,
+        "win_pct": 25.96391935,
+        "net": -619.10542265,
+        "return_pct": -6.19105423,
+        "max_drawdown_pct": -6.19105423,
+        "profit_factor": 0.42446262,
+        "net_bps_per_trade": -10.94986598,
+        "fees_paid": 565.38143351,
+        "funding_cashflow": 0.30750306,
+        "gross_after_slippage": -54.0314922,
+        "exit_counts": {
+          "stop": 3246,
+          "target": 1657,
+          "gap_stop": 7,
+          "both_stop": 454,
+          "time": 284,
+          "gap_target": 6
+        },
+        "skipped": {}
+      }
+    },
+    "Aligned + ignition": {
+      "filter": "Aligned + ignition",
+      "model": {
+        "reward": 2,
+        "cap": 20,
+        "fee": 0.0005,
+        "slippage": 3,
+        "funding": true,
+        "target_first": false,
+        "cap_at_range": false
+      },
+      "metrics": {
+        "trades": 5424,
+        "capped_targets": 0,
+        "win_pct": 25.82964602,
+        "net": -606.04148236,
+        "return_pct": -6.06041482,
+        "max_drawdown_pct": -6.06041482,
+        "profit_factor": 0.41191897,
+        "net_bps_per_trade": -11.17333116,
+        "fees_paid": 542.37990642,
+        "funding_cashflow": 0.36545341,
+        "gross_after_slippage": -64.02702936,
+        "exit_counts": {
+          "stop": 3124,
+          "target": 1587,
+          "gap_stop": 7,
+          "time": 269,
+          "both_stop": 431,
+          "gap_target": 6
+        },
+        "skipped": {}
+      }
+    },
+    "20-bar support or resistance cap": {
+      "filter": "Aligned + ignition",
+      "model": {
+        "reward": 2,
+        "cap": 20,
+        "fee": 0.0005,
+        "slippage": 3,
+        "funding": true,
+        "target_first": false,
+        "cap_at_range": true
+      },
+      "metrics": {
+        "trades": 5424,
+        "capped_targets": 1142,
+        "win_pct": 23.61725664,
+        "net": -615.68257427,
+        "return_pct": -6.15682574,
+        "max_drawdown_pct": -6.15682574,
+        "profit_factor": 0.37906725,
+        "net_bps_per_trade": -11.35107991,
+        "fees_paid": 542.38288932,
+        "funding_cashflow": -0.00496646,
+        "gross_after_slippage": -73.29471849,
+        "exit_counts": {
+          "stop": 2886,
+          "target": 1797,
+          "gap_stop": 7,
+          "time": 258,
+          "both_stop": 470,
+          "gap_target": 6
+        },
+        "skipped": {}
+      }
+    },
+    "1R target": {
+      "filter": "Aligned + ignition",
+      "model": {
+        "reward": 1,
+        "cap": 20,
+        "fee": 0.0005,
+        "slippage": 3,
+        "funding": true,
+        "target_first": false,
+        "cap_at_range": false
+      },
+      "metrics": {
+        "trades": 5424,
+        "capped_targets": 0,
+        "win_pct": 26.80678466,
+        "net": -595.58088821,
+        "return_pct": -5.95580888,
+        "max_drawdown_pct": -5.95580888,
+        "profit_factor": 0.320203,
+        "net_bps_per_trade": -10.9804736,
+        "fees_paid": 542.37892033,
+        "funding_cashflow": -0.07432062,
+        "gross_after_slippage": -53.12764725,
+        "exit_counts": {
+          "stop": 2359,
+          "both_stop": 665,
+          "target": 2277,
+          "gap_stop": 7,
+          "time": 89,
+          "gap_target": 27
+        },
+        "skipped": {}
+      }
+    },
+    "Target first on ambiguous bars": {
+      "filter": "Aligned + ignition",
+      "model": {
+        "reward": 2,
+        "cap": 20,
+        "fee": 0.0005,
+        "slippage": 3,
+        "funding": true,
+        "target_first": true,
+        "cap_at_range": false
+      },
+      "metrics": {
+        "trades": 5424,
+        "capped_targets": 0,
+        "win_pct": 27.24926254,
+        "net": -566.89542281,
+        "return_pct": -5.66895423,
+        "max_drawdown_pct": -5.66895423,
+        "profit_factor": 0.43168806,
+        "net_bps_per_trade": -10.45161178,
+        "fees_paid": 542.37942584,
+        "funding_cashflow": 0.36545341,
+        "gross_after_slippage": -24.88145039,
+        "exit_counts": {
+          "stop": 3124,
+          "target": 1587,
+          "gap_stop": 7,
+          "time": 269,
+          "both_target": 431,
+          "gap_target": 6
+        },
+        "skipped": {}
+      }
+    },
+    "No fees, slippage or funding": {
+      "filter": "Aligned + ignition",
+      "model": {
+        "reward": 2,
+        "cap": 20,
+        "fee": 0,
+        "slippage": 0,
+        "funding": false,
+        "target_first": false,
+        "cap_at_range": false
+      },
+      "metrics": {
+        "trades": 5424,
+        "capped_targets": 0,
+        "win_pct": 32.33775811,
+        "net": -37.9438901,
+        "return_pct": -0.3794389,
+        "max_drawdown_pct": -0.86127132,
+        "profit_factor": 0.93949195,
+        "net_bps_per_trade": -0.6995555,
+        "fees_paid": 0.0,
+        "funding_cashflow": 0.0,
+        "gross_after_slippage": -37.9438901,
+        "exit_counts": {
+          "stop": 3124,
+          "target": 1587,
+          "gap_stop": 7,
+          "time": 269,
+          "both_stop": 431,
+          "gap_target": 6
+        },
+        "skipped": {}
+      }
+    },
+    "Double fees and slippage": {
+      "filter": "Aligned + ignition",
+      "model": {
+        "reward": 2,
+        "cap": 20,
+        "fee": 0.001,
+        "slippage": 6,
+        "funding": true,
+        "target_first": false,
+        "cap_at_range": false
+      },
+      "metrics": {
+        "trades": 5424,
+        "capped_targets": 0,
+        "win_pct": 18.28908555,
+        "net": -1174.5051674,
+        "return_pct": -11.74505167,
+        "max_drawdown_pct": -11.74505167,
+        "profit_factor": 0.20433079,
+        "net_bps_per_trade": -21.65385633,
+        "fees_paid": 1084.76031862,
+        "funding_cashflow": 0.36546205,
+        "gross_after_slippage": -90.11031083,
+        "exit_counts": {
+          "stop": 3124,
+          "target": 1587,
+          "gap_stop": 7,
+          "time": 269,
+          "both_stop": 431,
+          "gap_target": 6
+        },
+        "skipped": {}
+      }
+    }
+  },
+  "calendar_pct": {
+    "2020": -1.04546025,
+    "2021": -1.43062123,
+    "2022": -0.92996364,
+    "2023": -0.69583569,
+    "2024": -0.84559489,
+    "2025": -0.47013114,
+    "2026": -0.80365577
+  }
+}

@@ -1,0 +1,163 @@
+//@version=6
+// SPDX-License-Identifier: MIT
+// Original implementation of the Sonar Battery concept described by u/Ulysses68 and CodeFather82.
+// https://www.reddit.com/r/pinescript/comments/1xuhl08/open_sourced_sonar_battery/
+// https://www.tradingview.com/script/jSoHDxka-Stealth-Umbrella-Sonar-Battery/
+// The order rules are an independent research extension. Funding is excluded.
+// TradingView uses native ticks, lot rounding and its own intrabar fill assumptions.
+// For SPY select regular hours, enable the session option and set Properties to 0% and 1 tick.
+strategy("Sonar Battery · 3m", overlay = true, initial_capital = 10000,
+     default_qty_type = strategy.cash, default_qty_value = 100, pyramiding = 1,
+     margin_long = 100, margin_short = 100, slippage = 3,
+     commission_type = strategy.commission.percent, commission_value = 0.05,
+     process_orders_on_close = false, calc_on_order_fills = false, calc_on_every_tick = false)
+
+bool showPanel = input.bool(true, "Show charge and recent events")
+bool notify = input.bool(false, "Enable ignition and fire alerts")
+bool simulate = input.bool(false, "Simulate trades", group = "Research")
+string rule = input.string("Aligned + ignition", "Entry filter",
+     options = ["Aligned + ignition", "All fires", "Aligned", "Prior ignition"], group = "Research")
+bool capAtRange = input.bool(false, "Cap target at prior 20-bar support or resistance", group = "Research")
+bool regular = input.bool(false, "Regular hours only · flatten at session close", group = "Research")
+int startAt = input.time(timestamp("01 Jan 2020 00:00 +0000"), "First signal bar", group = "Research")
+int endAt = input.time(timestamp("28 Dec 2026 00:00 +0000"), "End / flatten", group = "Research")
+
+const int STEP = 180000
+if not chart.is_standard or not timeframe.isminutes or timeframe.multiplier != 3 or time % STEP != 0
+    runtime.error("Select standard 3-minute candles.")
+if regular and syminfo.session != session.regular
+    runtime.error("Select regular trading hours in chart settings.")
+if simulate and not regular and not barstate.isfirst and time != time_close[1]
+    runtime.error("Missing bars. Use a continuous market or select regular hours for session trading.")
+if simulate and (endAt <= startAt or startAt % STEP != 0 or endAt % STEP != 0)
+    runtime.error("Set increasing test dates on the 3-minute grid.")
+
+// Update state through the warm-up so a squeeze spanning the first reportable
+// bar can contribute a prior ignition. A warning is the rising edge of ignition.
+float center = ta.sma(close, 20)
+float deviation = ta.stdev(close, 20, true)
+float rangeAvg = ta.atr(14)
+float tension = rangeAvg == 0 ? 1.0 : 4 * deviation / (3 * rangeAvg)
+float tail = math.min(open, close) - low
+float tip = high - math.max(open, close)
+float pressure = ta.ema(close - open + (tail - tip) / 2, 20)
+int current = pressure > 0 ? 1 : pressure < 0 ? -1 : 0
+float normalVolume = ta.sma(volume, 20)
+float relative = normalVolume > 0 and not na(volume) ? volume / normalVolume : na
+bool squeeze = tension < 1
+bool ignition = tension < 0.8 and tension - tension[1] > 0.02 and (na(relative) or relative > 1.2)
+bool crossOut = tension > 1 and tension[1] <= 1
+bool ready = barstate.isconfirmed and bar_index >= 199
+bool warning = ready and ignition and not ignition[1]
+
+var int bias = na
+var bool seen = false
+var bool verified = false
+var int squeezeBars = 0
+if barstate.isconfirmed and squeeze
+    bias := current
+    squeezeBars := squeeze[1] ? squeezeBars + 1 : 1
+    seen := ignition or (squeeze[1] and seen)
+    verified := (ignition and not na(relative)) or (squeeze[1] and verified)
+
+// Relative volume gates ignition only. Compare the fire with the last stored
+// bias before clearing the ignition flag, even on a directionless crossing.
+bool prior = seen
+bool qualified = verified
+int side = close > center ? 1 : close < center ? -1 : 0
+bool fire = ready and crossOut and side != 0
+bool aligned = fire and side == bias
+if barstate.isconfirmed and crossOut
+    seen := false
+    verified := false
+
+const color UP = #28B88A
+const color DOWN = #EE6673
+const color SPARK = #E4AC4B
+const color PAPER = #F0F2F6
+const color MUTED = #ADB7C6
+const color BASE = #182230
+
+plotshape(warning and not na(relative), "Ignition", shape.circle, location.bottom, SPARK, size = size.tiny)
+plotshape(warning and na(relative), "Unverified ignition", shape.circle, location.bottom, MUTED, text = "?", size = size.tiny)
+plotshape(aligned and side == 1, "Confirmed long", shape.triangleup, location.belowbar, UP, size = size.small)
+plotshape(aligned and side == -1, "Confirmed short", shape.triangledown, location.abovebar, DOWN, size = size.small)
+plotshape(fire and not aligned and side == 1, "Split long", shape.diamond, location.belowbar, UP, size = size.tiny)
+plotshape(fire and not aligned and side == -1, "Split short", shape.diamond, location.abovebar, DOWN, size = size.tiny)
+plot(tension, "Tension", display = display.data_window)
+plot(relative, "Relative volume", display = display.data_window)
+
+type Reading
+    string stamp
+    string eventName
+    color ink
+
+var array<Reading> logbook = array.new<Reading>()
+if warning or fire
+    string notice = na(relative) ? "Unverified ignition" : "Ignition"
+    string eventName = warning ? notice : (aligned ? "Confirmed " : "Split ") + (side == 1 ? "long" : "short")
+    if fire and prior
+        eventName += qualified ? " + I" : " + I?"
+    color ink = warning ? SPARK : side == 1 ? UP : DOWN
+    string stamp = str.format_time(time_close, "MM-dd HH:mm", "UTC")
+    logbook.unshift(Reading.new(stamp, eventName, ink))
+    if logbook.size() > 4
+        logbook.pop()
+    if notify
+        alert(syminfo.tickerid + " 3m · " + stamp + " UTC · " + eventName, alert.freq_once_per_bar_close)
+
+var table panel = table.new(position.top_right, 2, 12, bgcolor = BASE)
+biasText(int d) =>
+    na(d) ? "Unavailable" : d == 1 ? "Long" : d == -1 ? "Short" : "Neutral"
+
+row(int index, string left, string right, color ink) =>
+    table.cell(panel, 0, index, left, text_color = MUTED, text_size = size.small, text_halign = text.align_left)
+    table.cell(panel, 1, index, right, text_color = ink, text_size = size.small, text_halign = text.align_right)
+
+if showPanel and barstate.isconfirmed and (barstate.islast or barstate.islastconfirmedhistory)
+    float charge = squeeze ? math.min(100.0, math.max(0.0, 200 * (1 - tension))) : 0.0
+    int bars = math.round(charge / 10)
+    string meter = str.repeat("▰", bars) + str.repeat("▱", 10 - bars) + "  " + str.tostring(charge, "0") + "%"
+    string status = not ready ? "Warm-up" : fire ? "Fire" : ignition ? "Ignition" : squeeze ? "Squeeze" : "Idle"
+    row(0, syminfo.ticker + " · 3m", status, ignition ? SPARK : PAPER)
+    row(1, "Charge", ready ? meter : "—", seen ? SPARK : PAPER)
+    row(2, "Tension", ready ? str.tostring(tension, "0.000") : "—", PAPER)
+    row(3, "Rel. volume", na(relative) ? "Unavailable" : str.tostring(relative, "0.00") + "×", PAPER)
+    row(4, "Current bias", biasText(current), current == 1 ? UP : current == -1 ? DOWN : MUTED)
+    row(5, "Saved bias", biasText(bias), bias == 1 ? UP : bias == -1 ? DOWN : MUTED)
+    row(6, squeeze ? "Squeeze bars" : "Last squeeze", str.tostring(squeezeBars), PAPER)
+    row(7, "UTC close", "+ I = prior ignition", MUTED)
+    for [i, item] in logbook
+        row(8 + i, item.stamp, item.eventName, item.ink)
+
+// A timed close fills on this close. New market orders can only fill next open.
+// Use a separate ID and no automatic reversal sizing on a same-bar replacement.
+bool selected = switch rule
+    "All fires" => fire
+    "Aligned" => aligned
+    "Prior ignition" => fire and qualified
+    => aligned and qualified
+
+float resistance = math.round_to_mintick(ta.highest(high[1], 20))
+float support = math.round_to_mintick(ta.lowest(low[1], 20))
+if simulate and barstate.isconfirmed
+    bool held = strategy.opentrades > 0
+    bool elapsed = held and bar_index - strategy.opentrades.entry_bar_index(0) + 1 >= 20
+    bool bell = regular and session.islastbar_regular
+    if held and (elapsed or bell or time_close >= endAt)
+        string id = strategy.opentrades.entry_id(0)
+        strategy.cancel("X" + id)
+        strategy.close(id, comment = bell ? "Session" : elapsed ? "Time" : "End", immediately = true)
+
+    bool eligible = selected and time >= startAt and time_close < endAt and not bell
+    if eligible and (not held or elapsed) and strategy.equity >= (regular ? 100 : 100.05)
+        float stop = math.round_to_mintick((side == 1 ? low : high) - side * syminfo.mintick)
+        float target = math.round_to_mintick(close + 2 * (close - stop))
+        if capAtRange and side == 1 and resistance > high and resistance < target
+            target := resistance
+        if capAtRange and side == -1 and support < low and support > target
+            target := support
+        if stop > 0 and target > 0 and side * (close - stop) > 0 and side * (target - close) > 0
+            string id = "F" + str.tostring(time)
+            strategy.order(id, side == 1 ? strategy.long : strategy.short)
+            strategy.exit("X" + id, from_entry = id, stop = stop, limit = target)
